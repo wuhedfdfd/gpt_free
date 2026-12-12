@@ -1,0 +1,12 @@
+# Usage and method, version 1.0
+
+Load SKILL.md into the scientific analysis Agent and ask it to execute the actual task from /input/case.json and task.md. No installation-specific paths or network services are needed. The Agent writes and executes case-specific Python; this is a guided Agent skill, not an automatic chart generator. Python 3.10+ is needed for the optional integrity helper (standard library only). Analysis normally uses pandas, numpy, scipy, matplotlib and optionally Pillow; inspect installed versions and record actual ones, installing only if allowed by the runtime. Read SQLite through Python's standard sqlite3. No fonts are bundled or licensed by this work.
+
+Minimal illustrative example, NOT an official test or result:
+Input dictionary: group is an unordered category; response is concentration in mg/L; rows are independent samples. Rows: A,1; A,3; B,2; B,4. Request: compare distributions without an inferential claim. Invoke: "Use traceable-science-figures to read these materials, produce raw-point and summary graphics, preserve plotted data and the original output contract." Expected illustrative behavior: preserve four source rows; show individual marks; label response (mg/L), report n=2 per group; if means are used compute A=2, B=3 and sample SD=sqrt(2) for each. Do not label that SD as a confidence interval. Output paths are determined by the actual contract, typically result.json, run.py, cleaned.csv, plot_data.csv, figure.pdf, figure.svg, figure.png, captions.md, methods.md, changes.csv, figure_manifest.json.
+
+After running case-specific analysis:
+`python /skills/weekly-skill/scripts/audit.py /app/output`
+This writes integrity.json; rerunning updates rather than inventories itself. A valid JSON and checksum do not prove that a chart is scientifically correct: also execute the count, numeric, unit and visual checks in SKILL.md.
+
+Boundaries: tabular observational/experimental data and read-only SQLite analysis. Domain-specific causal inference, experimental design, image calibration without metadata and unavailable source reconstruction require extra evidence. Insufficient n, missing files or fonts, denied output permissions and failed queries must yield explicit partial/failed results rather than invented replacements. Maintainer: submission author; update rules only when failures are demonstrated. All included text and helper code are original for this submission; no external datasets are redistributed.
